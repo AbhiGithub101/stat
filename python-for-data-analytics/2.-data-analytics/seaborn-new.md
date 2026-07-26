@@ -2,7 +2,7 @@
 
 ## SEABORN - COMPLETE NOTES
 
-Seaborn is an advanced data visualization library built on top of Matplotlib. It makes it easier to create attractive, statistical charts with less code, and works directly with pandas DataFrames.
+Seaborn is an advanced data visualization library built on top of Matplotlib. It makes it easier to create attractive, statistical charts with extra informations , and works directly with pandas DataFrames.
 
 Plots covered in this document:
 
@@ -10,7 +10,7 @@ Plots covered in this document:
 2. Correlation Heatmap
 3. Regression Plot (lmplot)
 4. displot (distribution plot) -> histplot, kdeplot
-5. catplot (categorical plot) -> strip, swarm, box, violin, boxen, point, count, bar
+5. catplot (categorical plot) -> strip, swarm, box, boxen, bar, voilin, point, count
 
 #### Install Seaborn:
 
@@ -199,9 +199,9 @@ Units Sold and total Sales show a strong positive relationship across every regi
 
 Setting kind='line' in relplot draws a line chart instead of a scatter chart - connecting values in order to show a trend. Unlike a plain matplotlib line chart, if there are multiple rows sharing the same x-value, Seaborn automatically summarizes them (by default, using the average) and can even shade a confidence interval around the line.
 
-When to use it: Use relplot's line mode when you want to see a pattern or trend over time or over a sequence, especially when your data has repeated x-values (like the same year/month appearing multiple times) that need to be summarized first.
+**When to use it:** Use relplot's line mode when you want to see a pattern or trend over time or over a sequence, especially when your data has repeated x-values (like the same year/month appearing multiple times) that need to be summarized first.
 
-Real-life example: Tracking a company's average or total revenue trend year over year, or a delivery service's average customer rating trend across delivery times.
+**Real-life example:** Tracking a company's average or total revenue trend year over year, or a delivery service's average customer rating trend across delivery times.
 
 ***
 
@@ -371,3 +371,201 @@ Sleep Duration and Quality of Sleep have a very strong positive correlation (0.8
 * `center=0` -> anchors the color scale so that 0 correlation sits at the neutral/middle color, making positive vs negative easier to tell apart at a glance
 * `mask=mask` -> hides part of the heatmap; here it hides the upper triangle, which is just a mirror of the lower triangle and adds no new information
 * `cbar=False` -> removes the color bar/legend strip shown next to the heatmap
+
+## 4. REGRESSION PLOT (LMPLOT)
+
+***
+
+### What is lmplot?
+
+`lmplot` draws scatter points with a fitted regression line. It also shows a confidence interval.
+
+**When to use it:** Use `lmplot` to validate a suspected relationship between numeric columns.
+
+**Real-life example:** Check whether Units Sold predicts total Sales across regions.
+
+***
+
+### Example with Dataset (Adidas US Sales Dataset)
+
+Question: Is there a clear trend between Units Sold and total Sales?
+
+```python
+adf = pd.read_excel('Adidas US Sales Datasets.xlsx')
+adf['total'] = adf['Price per Unit'] * adf['Units Sold']
+
+g = sns.lmplot(data=adf, x='Units Sold', y='total',
+               scatter_kws={'color': 'blue', 'alpha': 0.4},
+               line_kws={'color': 'red'}, height=6, aspect=1.3)
+g.ax.grid(True)
+plt.show()
+```
+
+#### Region-wise, using col
+
+```python
+g = sns.lmplot(data=adf, x='Units Sold', y='total',
+               col='Region', col_wrap=2, height=4, ci=95)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+### Conclusion
+
+Units Sold and total Sales have a strong positive relationship. The pattern holds across regions.
+
+### Parameters Explanation
+
+* `scatter_kws={...}` -> styles the points
+* `line_kws={...}` -> styles the fitted line
+* `ci=95` -> shows a 95% confidence interval; use `ci=None` to remove it
+* `fit_reg=False` -> hides the regression line
+
+## 5. DISPLOT - HISTPLOT
+
+***
+
+### What is displot?
+
+`displot` shows how a numeric column is distributed. Its default `hist` mode groups values into bins.
+
+**When to use it:** Use a histogram to inspect spread, skew, and category differences.
+
+**Real-life example:** Compare the age distribution of Male and Female users.
+
+***
+
+### Example with Dataset (Sleep Health and Lifestyle Dataset)
+
+Question: How is Age distributed by Gender?
+
+```python
+sdf = pd.read_csv('Sleep_health_and_lifestyle_dataset.csv')
+
+g = sns.displot(data=sdf, x='Age', bins=20, hue='Gender',
+                multiple='stack', height=6, aspect=1.4)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+#### Compare groups side by side
+
+```python
+sns.displot(data=sdf, x='Age', bins=20, hue='Gender',
+            multiple='dodge', height=6, aspect=2)
+plt.show()
+```
+
+#### Create separate mini-charts
+
+```python
+sns.displot(data=sdf, x='Age', bins=20, col='Gender', height=5)
+plt.show()
+```
+
+### Conclusion
+
+The distribution shows how each group clusters across the age range. Use `dodge` for direct bar-height comparisons.
+
+### Parameters Explanation
+
+* `bins=20` -> sets the number of histogram intervals
+* `hue='Gender'` -> colors values by category
+* `multiple='stack'` -> stacks category bars
+* `multiple='dodge'` -> places category bars side by side
+
+## 6. DISPLOT - KDEPLOT
+
+***
+
+### What is kdeplot?
+
+A KDE plot shows a smooth estimate of a numeric distribution. It avoids choosing histogram bins.
+
+**When to use it:** Use KDE to compare the shape and peaks of group distributions.
+
+**Real-life example:** Compare the age patterns of different customer groups.
+
+***
+
+### Example with Dataset (Sleep Health and Lifestyle Dataset)
+
+Question: What does the Age distribution look like for each Gender?
+
+```python
+g = sns.displot(data=sdf, x='Age', kind='kde', hue='Gender',
+                fill=True, alpha=0.4, height=6, aspect=1.4)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+### Conclusion
+
+KDE makes peaks and clusters easier to compare than overlapping histogram bars.
+
+### Parameters Explanation
+
+* `kind='kde'` -> switches `displot` to a density curve
+* `fill=True` -> shades the area below each curve
+* `alpha=0.4` -> makes overlapping curves easier to read
+
+## 7. CATPLOT - OVERVIEW
+
+***
+
+### What is catplot?
+
+`catplot` compares categories using several chart types. It supports `hue`, `row`, and `col` faceting.
+
+**When to use it:** Use `catplot` when one axis contains categories such as Region, Product, or Gender.
+
+### Chart types
+
+* `strip` and `swarm` -> show individual observations
+* `box`, `boxen`, and `violin` -> show distribution and spread
+* `bar`, `point`, and `count` -> show summaries or frequencies
+
+***
+
+### Individual observations: strip and swarm
+
+```python
+sns.catplot(data=adf, x='Sales Method', y='total')
+sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K', kind='swarm')
+plt.show()
+```
+
+Use `strip` for larger datasets. Use `swarm` for small datasets where every point must remain visible.
+
+### Distribution: box, boxen, and violin
+
+```python
+sns.catplot(data=adf, x='Units Sold', kind='box')
+sns.catplot(data=adf, x='Units Sold', kind='boxen')
+sns.catplot(data=adf, x='Sales Method', y='Units Sold', kind='violin')
+plt.show()
+```
+
+Use `box` for quartiles and outliers. Use `boxen` for detailed large distributions. Use `violin` for density shape.
+
+### Summaries: bar, point, and count
+
+```python
+sns.catplot(data=adf, x='Product', y='total', kind='bar', estimator='sum')
+sns.catplot(data=adf, x='Region', y='total', kind='point', estimator='sum')
+sns.catplot(data=adf, x='Sales Method', kind='count')
+plt.show()
+```
+
+`bar` and `point` summarize numeric values. `count` shows the number of rows in each category.
+
+### Parameters Explanation
+
+* `kind='...'` -> selects the categorical chart type
+* `hue='col'` -> compares a second category through color
+* `dodge=True` -> separates hue groups within each category
+* `estimator='sum'` -> summarizes values as totals
+* `errorbar=None` -> removes confidence intervals from summary plots
