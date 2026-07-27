@@ -3,6 +3,7 @@
 * [Python for Data Analytics](README.md)
   * [1. Python](python-for-data-analytics/1.-python/README.md)
     * [1. Python Documents](python-for-data-analytics/1.-python/1.-python-documents/README.md)
+      * [Python Environment Setup](python-for-data-analytics/1.-python/1.-python-documents/python-environment-setup.md)
       * [1. Programming](python-for-data-analytics/1.-python/1.-python-documents/1.-programming.md)
       * [2. Data Types](python-for-data-analytics/1.-python/1.-python-documents/2.-data-types.md)
       * [3. Variables in Python](python-for-data-analytics/1.-python/1.-python-documents/3.-variables-in-python.md)
