@@ -2,7 +2,7 @@
 
 {% embed url="https://youtu.be/185c6gQCci4?si=u_nPhfgddk29LOzK" %}
 
-#### python download : [https://www.python.org/](python-environment-setup.md#python-download-https-www.python.org)
+#### python download : [https://www.python.org/](https://www.python.org/)
 
 #### pycharm download : [https://www.jetbrains.com/pycharm/download/?section=windows](https://www.jetbrains.com/pycharm/download/?section=windows)
 
