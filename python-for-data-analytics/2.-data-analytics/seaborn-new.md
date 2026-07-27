@@ -338,21 +338,6 @@ plt.show()
 
 <figure><img src="../../.gitbook/assets/17_heatmap_simple.png" alt=""><figcaption></figcaption></figure>
 
-#### Bonus - a cleaner look using cmap, fmt, mask, and center
-
-```python
-import numpy as np
-
-mask = np.triu(np.ones_like(cdf, dtype=bool))  # hide the
-                                   # repeated upper-triangle half
-
-sns.heatmap(data=cdf, annot=True, cmap='coolwarm', fmt='.2f',
-            mask=mask, center=0)
-plt.show()
-```
-
-<figure><img src="../../.gitbook/assets/18_heatmap_masked.png" alt=""><figcaption></figcaption></figure>
-
 ***
 
 ### Conclusion
@@ -366,11 +351,6 @@ Sleep Duration and Quality of Sleep have a very strong positive correlation (0.8
 * `df[[...]].corr()` -> pandas function that computes the correlation between every pair of the selected numeric columns
 * `sns.heatmap(data=)` -> draws the correlation matrix as a grid of colored squares
 * `annot=True` -> displays the actual correlation number inside each square, instead of just color
-* `fmt='.2f'` -> controls how many decimal places the annotated numbers show
-* `cmap='coolwarm'` -> sets the color scheme (e.g. 'coolwarm' for blue-to-red, 'Reds' for one-directional)
-* `center=0` -> anchors the color scale so that 0 correlation sits at the neutral/middle color, making positive vs negative easier to tell apart at a glance
-* `mask=mask` -> hides part of the heatmap; here it hides the upper triangle, which is just a mirror of the lower triangle and adds no new information
-* `cbar=False` -> removes the color bar/legend strip shown next to the heatmap
 
 ## 4. REGRESSION PLOT (LMPLOT)
 
@@ -378,49 +358,49 @@ Sleep Duration and Quality of Sleep have a very strong positive correlation (0.8
 
 ### What is lmplot?
 
-`lmplot` draws scatter points with a fitted regression line. It also shows a confidence interval.
+`lmplot` draws scatter points with a fitted regression line and confidence interval.
 
-**When to use it:** Use `lmplot` to validate a suspected relationship between numeric columns.
+**When to use it:** Use it to inspect a numeric relationship and its trend.
 
-**Real-life example:** Check whether Units Sold predicts total Sales across regions.
+### Simple example (Adidas US Sales Dataset)
 
-***
-
-### Example with Dataset (Adidas US Sales Dataset)
-
-Question: Is there a clear trend between Units Sold and total Sales?
+Question: Is there a trend between Units Sold and total Sales?
 
 ```python
 adf = pd.read_excel('Adidas US Sales Datasets.xlsx')
 adf['total'] = adf['Price per Unit'] * adf['Units Sold']
 
-g = sns.lmplot(data=adf, x='Units Sold', y='total',
-               scatter_kws={'color': 'blue', 'alpha': 0.4},
-               line_kws={'color': 'red'}, height=6, aspect=1.3)
+g = sns.lmplot(
+    data=adf, x='Units Sold', y='total',
+    scatter_kws={'color': 'blue', 'alpha': 0.4},
+    line_kws={'color': 'red'}, height=6, aspect=1.3
+)
 g.ax.grid(True)
 plt.show()
 ```
 
-#### Region-wise, using col
+\[IMAGE: 19\_lmplot\_simple.png]
+
+### Example by Region
 
 ```python
-g = sns.lmplot(data=adf, x='Units Sold', y='total',
-               col='Region', col_wrap=2, height=4, ci=95)
+g = sns.lmplot(
+    data=adf, x='Units Sold', y='total', col='Region', col_wrap=2,
+    scatter_kws={'color': 'blue', 'alpha': 0.3},
+    line_kws={'color': 'red'}, height=4, ci=95
+)
 for ax in g.axes.flat:
     ax.grid(True)
 plt.show()
 ```
 
-### Conclusion
+\[IMAGE: 20\_lmplot\_region.png]
 
-Units Sold and total Sales have a strong positive relationship. The pattern holds across regions.
+### Parameters explanation
 
-### Parameters Explanation
-
-* `scatter_kws={...}` -> styles the points
-* `line_kws={...}` -> styles the fitted line
-* `ci=95` -> shows a 95% confidence interval; use `ci=None` to remove it
-* `fit_reg=False` -> hides the regression line
+* `scatter_kws={...}` — styles points.
+* `line_kws={...}` — styles the trend line.
+* `ci=None` — removes the confidence interval.
 
 ## 5. DISPLOT - HISTPLOT
 
@@ -428,21 +408,12 @@ Units Sold and total Sales have a strong positive relationship. The pattern hold
 
 ### What is displot?
 
-`displot` shows how a numeric column is distributed. Its default `hist` mode groups values into bins.
+`displot` shows how numeric values are distributed. Its default mode is a histogram.
 
-**When to use it:** Use a histogram to inspect spread, skew, and category differences.
-
-**Real-life example:** Compare the age distribution of Male and Female users.
-
-***
-
-### Example with Dataset (Sleep Health and Lifestyle Dataset)
-
-Question: How is Age distributed by Gender?
+### Stacked histogram
 
 ```python
 sdf = pd.read_csv('Sleep_health_and_lifestyle_dataset.csv')
-
 g = sns.displot(data=sdf, x='Age', bins=20, hue='Gender',
                 multiple='stack', height=6, aspect=1.4)
 for ax in g.axes.flat:
@@ -450,49 +421,41 @@ for ax in g.axes.flat:
 plt.show()
 ```
 
-#### Compare groups side by side
+\[IMAGE: 21\_displot\_hist\_stack.png]
+
+### Side-by-side histogram
 
 ```python
-sns.displot(data=sdf, x='Age', bins=20, hue='Gender',
-            multiple='dodge', height=6, aspect=2)
+g = sns.displot(data=sdf, x='Age', bins=20, hue='Gender',
+                multiple='dodge', height=6, aspect=2)
+for ax in g.axes.flat:
+    ax.grid(True)
 plt.show()
 ```
 
-#### Create separate mini-charts
+\[IMAGE: 22\_displot\_hist\_dodge.png]
+
+### Separate charts by Gender
 
 ```python
-sns.displot(data=sdf, x='Age', bins=20, col='Gender', height=5)
+g = sns.displot(data=sdf, x='Age', bins=20, col='Gender', height=5)
+for ax in g.axes.flat:
+    ax.grid(True)
 plt.show()
 ```
 
-### Conclusion
+\[IMAGE: 23\_displot\_hist\_col.png]
 
-The distribution shows how each group clusters across the age range. Use `dodge` for direct bar-height comparisons.
-
-### Parameters Explanation
-
-* `bins=20` -> sets the number of histogram intervals
-* `hue='Gender'` -> colors values by category
-* `multiple='stack'` -> stacks category bars
-* `multiple='dodge'` -> places category bars side by side
+* `multiple='stack'` — stacks category bars.
+* `multiple='dodge'` — places category bars side by side.
 
 ## 6. DISPLOT - KDEPLOT
 
 ***
 
-### What is kdeplot?
+### What is a KDE plot?
 
-A KDE plot shows a smooth estimate of a numeric distribution. It avoids choosing histogram bins.
-
-**When to use it:** Use KDE to compare the shape and peaks of group distributions.
-
-**Real-life example:** Compare the age patterns of different customer groups.
-
-***
-
-### Example with Dataset (Sleep Health and Lifestyle Dataset)
-
-Question: What does the Age distribution look like for each Gender?
+A KDE plot shows a smooth estimate of a numeric distribution.
 
 ```python
 g = sns.displot(data=sdf, x='Age', kind='kde', hue='Gender',
@@ -502,15 +465,10 @@ for ax in g.axes.flat:
 plt.show()
 ```
 
-### Conclusion
+\[IMAGE: 24\_displot\_kde.png]
 
-KDE makes peaks and clusters easier to compare than overlapping histogram bars.
-
-### Parameters Explanation
-
-* `kind='kde'` -> switches `displot` to a density curve
-* `fill=True` -> shades the area below each curve
-* `alpha=0.4` -> makes overlapping curves easier to read
+* `kind='kde'` — uses density curves.
+* `fill=True` — shades each curve.
 
 ## 7. CATPLOT - OVERVIEW
 
@@ -518,54 +476,234 @@ KDE makes peaks and clusters easier to compare than overlapping histogram bars.
 
 ### What is catplot?
 
-`catplot` compares categories using several chart types. It supports `hue`, `row`, and `col` faceting.
+`catplot` compares values across categories. It supports strip, swarm, box, boxen, bar, violin, point, and count plots.
 
-**When to use it:** Use `catplot` when one axis contains categories such as Region, Product, or Gender.
+### 7a. CATPLOT - STRIP
 
-### Chart types
+```python
+g = sns.catplot(data=adf, x='Sales Method', y='total', height=6, aspect=1.3)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
 
-* `strip` and `swarm` -> show individual observations
-* `box`, `boxen`, and `violin` -> show distribution and spread
-* `bar`, `point`, and `count` -> show summaries or frequencies
+\[IMAGE: 25\_catplot\_strip\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Sales Method', y='total', hue='Region',
+                dodge=True, height=6, aspect=2)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 26\_catplot\_strip\_hue.png]
+
+### 7b. CATPLOT - SWARM
+
+```python
+rdf = pd.read_csv('relplot_data.csv')
+g = sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K',
+                height=6, aspect=1.3)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 27\_catplot\_swarm\_strip\_compare.png]
+
+```python
+g = sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K',
+                kind='swarm', height=6, aspect=1.3)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 28\_catplot\_swarm.png]
+
+### 7c. CATPLOT - BOX
+
+```python
+g = sns.catplot(data=adf, x='Units Sold', kind='box', height=5, aspect=1.6)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 29\_catplot\_box\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Units Sold', kind='box',
+                col='Product', col_wrap=2, height=4)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 30\_catplot\_box\_product.png]
+
+### 7d. CATPLOT - BOXEN
+
+```python
+g = sns.catplot(data=adf, x='Units Sold', kind='boxen', height=5, aspect=1.6)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 31\_catplot\_boxen\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Units Sold', kind='boxen',
+                col='Sales Method', height=4)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 32\_catplot\_boxen\_salesmethod.png]
+
+### 7e. CATPLOT - BAR
+
+```python
+g = sns.catplot(data=adf, x='Product', y='total', kind='bar',
+                height=5.5, aspect=2)
+for ax in g.axes.flat:
+    ax.grid(True)
+    plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
+plt.show()
+```
+
+\[IMAGE: 33\_catplot\_bar\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Product', y='total', kind='bar',
+                hue='Region', estimator='sum', errorbar=None,
+                height=5.5, aspect=2)
+for ax in g.axes.flat:
+    ax.grid(True)
+    plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
+plt.show()
+```
+
+\[IMAGE: 34\_catplot\_bar\_sum\_region.png]
+
+### 7f. CATPLOT - VIOLIN
+
+```python
+g = sns.catplot(data=adf, x='Units Sold', kind='violin',
+                fill=False, height=5, aspect=1.6)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 35\_catplot\_violin\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Sales Method', y='Units Sold',
+                kind='violin', height=5.5, aspect=1.5)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 36\_catplot\_violin\_salesmethod.png]
+
+### 7g. CATPLOT - POINT
+
+```python
+g = sns.catplot(data=adf, x='Region', y='total', kind='point',
+                height=5.5, aspect=1.5)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 37\_catplot\_point\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Region', y='total', kind='point',
+                estimator='sum', height=5.5, aspect=1.5)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 38\_catplot\_point\_sum.png]
+
+### 7h. CATPLOT - COUNT
+
+```python
+g = sns.catplot(data=adf, x='Sales Method', kind='count',
+                height=5.5, aspect=1.4)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 39\_catplot\_count\_simple.png]
+
+```python
+g = sns.catplot(data=adf, x='Sales Method', kind='count', hue='Region',
+                col='Retailer', col_wrap=2, height=4)
+for ax in g.axes.flat:
+    ax.grid(True)
+plt.show()
+```
+
+\[IMAGE: 40\_catplot\_count\_retailer.png]
 
 ***
 
-### Individual observations: strip and swarm
+### Plot notes and parameters
 
-```python
-sns.catplot(data=adf, x='Sales Method', y='total')
-sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K', kind='swarm')
-plt.show()
-```
+#### Regression plot
 
-Use `strip` for larger datasets. Use `swarm` for small datasets where every point must remain visible.
+Use `lmplot` when a scatter plot suggests a numeric relationship. The fitted line shows the direction of the relationship. The shaded band shows uncertainty.
 
-### Distribution: box, boxen, and violin
+* `sns.lmplot(data=, x=, y=)` — draws points with a fitted line.
+* `scatter_kws={...}` — styles the points.
+* `line_kws={...}` — styles the fitted line.
+* `ci=95` — shows a 95% confidence interval.
+* `ci=None` — removes the confidence interval.
+* `fit_reg=False` — hides the fitted line.
 
-```python
-sns.catplot(data=adf, x='Units Sold', kind='box')
-sns.catplot(data=adf, x='Units Sold', kind='boxen')
-sns.catplot(data=adf, x='Sales Method', y='Units Sold', kind='violin')
-plt.show()
-```
+#### Histplot
 
-Use `box` for quartiles and outliers. Use `boxen` for detailed large distributions. Use `violin` for density shape.
+Use a histogram to inspect spread, skew, and category differences. Use `stack` to inspect totals. Use `dodge` to compare category heights.
 
-### Summaries: bar, point, and count
+* `sns.displot(data=, x=)` — draws a histogram by default.
+* `bins=20` — sets the number of intervals.
+* `hue='Gender'` — colors values by category.
+* `multiple='stack'` — stacks category bars.
+* `multiple='dodge'` — places category bars side by side.
+* `col='Gender'` — creates separate mini-charts.
 
-```python
-sns.catplot(data=adf, x='Product', y='total', kind='bar', estimator='sum')
-sns.catplot(data=adf, x='Region', y='total', kind='point', estimator='sum')
-sns.catplot(data=adf, x='Sales Method', kind='count')
-plt.show()
-```
+#### KDE plot
 
-`bar` and `point` summarize numeric values. `count` shows the number of rows in each category.
+Use KDE to compare distribution shapes and peaks. It provides a smoother alternative to overlapping histograms.
 
-### Parameters Explanation
+* `kind='kde'` — switches `displot` to density curves.
+* `fill=True` — shades the area below each curve.
+* `alpha=0.4` — makes overlapping curves easier to read.
 
-* `kind='...'` -> selects the categorical chart type
-* `hue='col'` -> compares a second category through color
-* `dodge=True` -> separates hue groups within each category
-* `estimator='sum'` -> summarizes values as totals
-* `errorbar=None` -> removes confidence intervals from summary plots
+#### Categorical plots
+
+Use `strip` and `swarm` to show individual observations. Use `box`, `boxen`, and `violin` for distribution shape. Use `bar`, `point`, and `count` for summaries.
+
+* `jitter=True` — spreads nearby strip-plot points.
+* `dodge=True` — separates hue groups within each category.
+* `kind='swarm'` — prevents dots from overlapping.
+* `size=5` — controls swarm-point size.
+* `kind='box'` — shows quartiles, median, and outliers.
+* `kind='boxen'` — shows detailed percentile ranges for large datasets.
+* `kind='violin'` — shows density shape and spread.
+* `fill=False` — draws box or violin outlines without solid fill.
+* `kind='bar'` — summarizes numeric data by category.
+* `kind='point'` — shows connected category summaries.
+* `kind='count'` — counts rows in each category.
+* `estimator='sum'` — summarizes numeric values as totals.
+* `errorbar=None` — removes uncertainty bars.
+* `linestyles='--'` — uses dashed lines between point-plot values.
