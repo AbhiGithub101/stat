@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Seaborn Md
 
 ### SEABORN - COMPLETE NOTES
