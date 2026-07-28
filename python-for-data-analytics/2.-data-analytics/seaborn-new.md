@@ -1,7 +1,3 @@
----
-hidden: true
----
-
 # Seaborn New
 
 ## SEABORN - COMPLETE NOTES
