@@ -97,6 +97,7 @@
     * [Seaborn New](python-for-data-analytics/2.-data-analytics/seaborn-new.md)
     * [Introduction to English](python-for-data-analytics/2.-data-analytics/introduction-to-english.md)
     * [18. Seaborn Gitbook Test](python-for-data-analytics/2.-data-analytics/18.-seaborn-gitbook-test.md)
+  * [Seaborn Md](python-for-data-analytics/seaborn-md.md)
   * [3. SQL](python-for-data-analytics/3.-sql/README.md)
     * [DBMS and SQL](python-for-data-analytics/3.-sql/dbms-and-sql.md)
     * [Datatypes](python-for-data-analytics/3.-sql/datatypes.md)
