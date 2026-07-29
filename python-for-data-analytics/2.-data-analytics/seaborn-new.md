@@ -4,7 +4,7 @@
 
 Seaborn is an advanced data visualization library built on top of Matplotlib. It makes it easier to create attractive, statistical charts with extra informations , and works directly with pandas DataFrames.
 
-Plots covered in this document:
+**Plots covered in this document:**
 
 1. relplot (relational plot) -> scatter, line
 2. Correlation Heatmap
@@ -45,7 +45,7 @@ import seaborn as sns
 
 relplot ("relational plot") is a high-level Seaborn function used to visualize the relationship between two numeric variables. Unlike plain matplotlib, relplot can automatically split the data into different colors, sizes, shapes, or even separate mini-charts (rows/columns) based on other columns in your dataset - all in one function call.
 
-relplot offers two kinds of plots:
+**relplot offers two kinds of plots:**
 
 * scatter plot (default)
 * line plot (kind='line')
@@ -511,22 +511,31 @@ multiple='stack' places one gender's bars on top of the other's, so you can see 
 Question: How do the two genders' age distributions compare side-by-side instead of stacked?
 
 ```python
-g = sns.displot(data=sdf, x='Age', bins=20, hue='Gender',multiple='dodge', aspect=2, height=6)
+g = sns.displot(data=sdf, x='Age', bins=my_bins, hue='Gender',
+                 multiple='dodge', aspect=2, height=6)
+
+for ax in g.axes.flat:
+    ax.set_xticks(my_bins)
+
 plt.show()
 ```
 
-![22\_displot\_hist\_dodge.png](https://claude.ai/chat/seaborn_images/22_displot_hist_dodge.png)
+<figure><img src="../../.gitbook/assets/22_displot_hist_dodge.png" alt=""><figcaption></figcaption></figure>
 
 multiple='dodge' places each gender's bar side-by-side at every age instead of stacking them, making it easier to compare exact heights.
 
-Bonus - splitting into separate mini-charts using col:
+#### Bonus - splitting into separate mini-charts using col:
 
 ```python
-g = sns.displot(data=sdf, x='Age', bins=20, col='Gender', height=5)
+g = sns.displot(data=sdf, x='Age', bins=my_bins, col='Gender', height=5)
+
+for ax in g.axes.flat:
+    ax.set_xticks(my_bins)
+
 plt.show()
 ```
 
-![23\_displot\_hist\_col.png](https://claude.ai/chat/seaborn_images/23_displot_hist_col.png)
+<figure><img src="../../.gitbook/assets/23_displot_hist_col.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -561,7 +570,7 @@ g = sns.displot(data=sdf, x='Age', kind='kde', hue='Gender',height=6, aspect=1.4
 plt.show()
 ```
 
-![24\_displot\_kde.png](https://claude.ai/chat/seaborn_images/24_displot_kde.png)
+<figure><img src="../../.gitbook/assets/24_displot_kde.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -615,7 +624,7 @@ g = sns.catplot(data=adf, x='Sales Method', y='total',height=6, aspect=1.3)
 plt.show()
 ```
 
-![25\_catplot\_strip\_simple.png](https://claude.ai/chat/seaborn_images/25_catplot_strip_simple.png)
+<figure><img src="../../.gitbook/assets/25_catplot_strip_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -626,7 +635,7 @@ g = sns.catplot(data=adf, x='Sales Method', y='total',hue='Region', dodge=True, 
 plt.show()
 ```
 
-![26\_catplot\_strip\_hue.png](https://claude.ai/chat/seaborn_images/26_catplot_strip_hue.png)
+<figure><img src="../../.gitbook/assets/26_catplot_strip_hue.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -663,7 +672,7 @@ g = sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K',height=6, aspect=
 plt.show()
 ```
 
-![27\_catplot\_swarm\_strip\_compare.png](https://claude.ai/chat/seaborn_images/27_catplot_swarm_strip_compare.png)
+<figure><img src="../../.gitbook/assets/27_catplot_swarm_strip_compare.png" alt=""><figcaption></figcaption></figure>
 
 Now the same data as a swarm plot:
 
@@ -672,7 +681,7 @@ g = sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K',kind='swarm', hei
 plt.show()
 ```
 
-![28\_catplot\_swarm.png](https://claude.ai/chat/seaborn_images/28_catplot_swarm.png)
+<figure><img src="../../.gitbook/assets/27_catplot_swarm_strip_compare (1).png" alt=""><figcaption></figcaption></figure>
 
 Notice how every dot is now clearly visible with none overlapping - useful here since the dataset only has 17 rows.
 
@@ -708,7 +717,7 @@ g = sns.catplot(data=adf, x='Units Sold', kind='box',height=5, aspect=1.6)
 plt.show()
 ```
 
-![29\_catplot\_box\_simple.png](https://claude.ai/chat/seaborn_images/29_catplot_box_simple.png)
+<figure><img src="../../.gitbook/assets/29_catplot_box_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -719,7 +728,7 @@ g = sns.catplot(data=adf, x='Units Sold', kind='box',col='Product', col_wrap=2, 
 plt.show()
 ```
 
-![30\_catplot\_box\_product.png](https://claude.ai/chat/seaborn_images/30_catplot_box_product.png)
+<figure><img src="../../.gitbook/assets/30_catplot_box_product.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -751,7 +760,7 @@ g = sns.catplot(data=adf, x='Units Sold', kind='boxen',height=5, aspect=1.6)
 plt.show()
 ```
 
-![31\_catplot\_boxen\_simple.png](https://claude.ai/chat/seaborn_images/31_catplot_boxen_simple.png)
+<figure><img src="../../.gitbook/assets/31_catplot_boxen_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -762,7 +771,7 @@ g = sns.catplot(data=adf, x='Units Sold', kind='boxen',col='Sales Method', heigh
 plt.show()
 ```
 
-![32\_catplot\_boxen\_salesmethod.png](https://claude.ai/chat/seaborn_images/32_catplot_boxen_salesmethod.png)
+<figure><img src="../../.gitbook/assets/32_catplot_boxen_salesmethod.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -793,7 +802,7 @@ g = sns.catplot(data=adf, x='Product', y='total', kind='bar',aspect=2, height=5.
 plt.show()
 ```
 
-![33\_catplot\_bar\_simple.png](https://claude.ai/chat/seaborn_images/33_catplot_bar_simple.png)
+<figure><img src="../../.gitbook/assets/33_catplot_bar_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -804,7 +813,7 @@ g = sns.catplot(data=adf, x='Product', y='total', kind='bar',aspect=2, height=5.
 plt.show()
 ```
 
-![34\_catplot\_bar\_sum\_region.png](https://claude.ai/chat/seaborn_images/34_catplot_bar_sum_region.png)
+<figure><img src="../../.gitbook/assets/34_catplot_bar_sum_region.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -835,7 +844,7 @@ g = sns.catplot(data=adf, x='Units Sold', kind='violin',fill=False, height=5, as
 plt.show()
 ```
 
-![35\_catplot\_violin\_simple.png](https://claude.ai/chat/seaborn_images/35_catplot_violin_simple.png)
+<figure><img src="../../.gitbook/assets/35_catplot_violin_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -846,7 +855,7 @@ g = sns.catplot(data=adf, x='Sales Method', y='Units Sold',kind='violin', height
 plt.show()
 ```
 
-![36\_catplot\_violin\_salesmethod.png](https://claude.ai/chat/seaborn_images/36_catplot_violin_salesmethod.png)
+<figure><img src="../../.gitbook/assets/36_catplot_violin_salesmethod.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -878,7 +887,7 @@ g = sns.catplot(data=adf, x='Region', y='total', kind='point',height=5.5, aspect
 plt.show()
 ```
 
-![37\_catplot\_point\_simple.png](https://claude.ai/chat/seaborn_images/37_catplot_point_simple.png)
+<figure><img src="../../.gitbook/assets/37_catplot_point_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -889,7 +898,7 @@ g = sns.catplot(data=adf, x='Region', y='total', kind='point',estimator='sum', h
 plt.show()
 ```
 
-![38\_catplot\_point\_sum.png](https://claude.ai/chat/seaborn_images/38_catplot_point_sum.png)
+<figure><img src="../../.gitbook/assets/38_catplot_point_sum.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
@@ -921,7 +930,7 @@ g = sns.catplot(data=adf, x='Sales Method', kind='count',height=5.5, aspect=1.4)
 plt.show()
 ```
 
-![39\_catplot\_count\_simple.png](https://claude.ai/chat/seaborn_images/39_catplot_count_simple.png)
+<figure><img src="../../.gitbook/assets/39_catplot_count_simple.png" alt=""><figcaption></figcaption></figure>
 
 #### Example with Dataset (Adidas US Sales Dataset)
 
@@ -932,7 +941,7 @@ g = sns.catplot(data=adf, x='Sales Method', kind='count',hue='Region', col='Reta
 plt.show()
 ```
 
-![40\_catplot\_count\_retailer.png](https://claude.ai/chat/seaborn_images/40_catplot_count_retailer.png)
+<figure><img src="../../.gitbook/assets/40_catplot_count_retailer.png" alt=""><figcaption></figcaption></figure>
 
 #### Conclusion
 
