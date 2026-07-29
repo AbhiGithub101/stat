@@ -681,7 +681,7 @@ g = sns.catplot(data=rdf, x='Customer_Type', y='Order_Value_K',kind='swarm', hei
 plt.show()
 ```
 
-<figure><img src="../../.gitbook/assets/27_catplot_swarm_strip_compare (1).png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/28_catplot_swarm.png" alt=""><figcaption></figcaption></figure>
 
 Notice how every dot is now clearly visible with none overlapping - useful here since the dataset only has 17 rows.
 
