@@ -1,5 +1,7 @@
 # Seaborn New
 
+{% embed url="https://youtu.be/W1Uss0yb1rs?si=xoCZIt9V5bKCg5sL" %}
+
 ## SEABORN - COMPLETE NOTES
 
 Seaborn is an advanced data visualization library built on top of Matplotlib. It makes it easier to create attractive, statistical charts with extra informations , and works directly with pandas DataFrames.
@@ -798,7 +800,8 @@ Unlike matplotlib's plt.bar() (which needs pre-aggregated values), Seaborn's bar
 Question: What is the average total Sales per Product?
 
 ```python
-g = sns.catplot(data=adf, x='Product', y='total', kind='bar',aspect=2, height=5.5) plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
+g = sns.catplot(data=adf, x='Product', y='total', kind='bar',aspect=2, height=5.5) 
+plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
 plt.show()
 ```
 
@@ -809,7 +812,8 @@ plt.show()
 Question: What is the TOTAL (not average) Sales per Product, split by Region, without error bars cluttering the chart?
 
 ```python
-g = sns.catplot(data=adf, x='Product', y='total', kind='bar',aspect=2, height=5.5, estimator='sum', hue='Region', errorbar=None) plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
+g = sns.catplot(data=adf, x='Product', y='total', kind='bar',aspect=2, height=5.5, estimator='sum', hue='Region', errorbar=None) 
+plt.setp(ax.get_xticklabels(), rotation=45, ha='right')
 plt.show()
 ```
 
@@ -821,7 +825,11 @@ Men's Street Footwear generates the highest total sales overall (\~27.7M), follo
 
 #### Parameters Explanation
 
-* kind='bar' -> switches catplot to a summary bar chart (auto-aggregates raw data)
+* `kind='bar'` -> switches catplot to a summary bar chart (auto-aggregates raw data)
+* `ax.get_xticklabels()` -> gets all the text label objects currently on the x-axis (e.g. "Men's Apparel", "Women's Apparel"...)
+* `plt.setp(...)` -> "set properties" - applies formatting to a whole collection of objects at once
+* `rotation=45`  -> tilts each label 45 degrees, so long product names don't overlap each other
+* `ha='right'`  -> horizontal alignment - anchors the rotated text at its right edge, which keeps tilted labels lined up neatly under their bar instead of drifting sideways
 
 (estimator, errorbar, hue are common parameters - already explained in the "Common Functions" section above)
 
@@ -953,4 +961,72 @@ Online is by far the most common sales method (4,889 transactions), followed by 
 
 (hue, col, col\_wrap are common parameters - already explained in the "Common Functions" section above)
 
-### END OF NOTES
+## Assignments
+
+#### &#x20;Section 1: Relplot – Scatter  - relplot data
+
+1. Create a scatter plot between **Delivery\_Time\_Min** and **Customer\_Rating** using `relplot`.
+2. Add **Customer\_Type** as `hue` in the scatter plot.
+3. Change the color palette to differentiate Premium and Regular customers.
+4. Map **Order\_Value\_K** to the `size` parameter.
+5. Set the point size range to `(40, 180)`.
+6. Add `style='Customer_Type'` to use different markers.
+7. Create separate plots for **Weekday** and **Weekend** using `col`.
+8. Create separate plots for different **Weather** conditions using `row`.
+9. Filter the dataset to show only **Delhi** orders and plot the scatter.
+10. Plot only **Premium customers** and visualize delivery time vs rating.
+11. Remove the legend from the scatter plot.
+12. Increase plot height and aspect ratio.
+13. Create separate scatter plots for each **City** using `col`.
+14. Change marker transparency using `alpha`.
+15. Sort the data by **Delivery\_Time\_Min** before plotting.
+
+***
+
+#### Section 2: Relplot – Line  - Adidas
+
+16. Create a line plot showing **average Total Sales over Date**.
+17. Change the estimator to show **sum of Total Sales**.
+18. Plot **Year-wise Total Sales trend**.
+19. Add **Region** as `hue` to compare sales trends.
+20. Add markers to the line plot.
+21. Rotate x-axis labels to avoid overlap.
+22. Create separate line plots for **In-store** and **Outlet** sales using `col`.
+23. Plot **Product-wise sales trend** over time.
+24. Change line styles for different regions.
+25. Disable error bars in the line plot.
+26. Filter and plot sales data for **2020 only**.
+27. Plot **Units Sold** trend over time.
+28. Create a line plot for **New York** city sales only.
+29. Compare **Men’s vs Women’s products** using `hue`.
+30. Increase line thickness for better visibility.
+
+***
+
+#### Section 3: Correlation Heatmap (Sleep / Health Dataset)
+
+31. Select **Sleep Duration, Quality of Sleep, Stress Level, and Age** columns.
+32. Compute the correlation matrix for the selected columns.
+33. Create a correlation heatmap using Seaborn.
+34. Display correlation values inside the heatmap.
+35. Change the heatmap color map for strong contrast.
+36. Increase the figure size to `(8,6)`.
+37. Mask the upper triangle of the heatmap.
+38. Center the color scale at zero.
+39. Remove the color bar from the heatmap.
+40. Rotate x-axis labels for better readability.
+
+***
+
+#### Section 4: Regression – lmplot  - Adidas
+
+41. Create a regression plot between **Units Sold** and **Total Sales**.
+42. Add **Product** as `hue` in the regression plot.
+43. Disable the confidence interval.
+44. Create separate regression plots for each **Region** using `col`.
+45. Plot regression only for **In-store** sales.
+46. Plot regression only for **Outlet** sales.
+47. Change height and aspect ratio of the regression plot.
+48. Create a regression plot for **Men’s products only**.
+49. Create a regression plot for **Women’s products only**.
+50. Compare regression lines for different **Regions** in a single plot.
