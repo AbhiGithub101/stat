@@ -84,9 +84,9 @@ print(f'Last character:{word[-1]')
 </details>
 
 6. **`How to get the first character in upper case from the name inputted by the User.`**\
-   &#xNAN;**`For example :`**\
-   &#xNAN;**`name : 'david Joseph'`**\
-   &#xNAN;**`Output : D`**
+   **`For example :`**\
+   **`name : 'david Joseph'`**\
+   **`Output : D`**
 
 <details>
 

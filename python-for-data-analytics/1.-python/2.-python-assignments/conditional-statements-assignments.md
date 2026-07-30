@@ -504,7 +504,7 @@ print("Stream allotted: ", stream)
 
 20. Design a Program to input two integers **num1, num2** and a **character(opr)**. The Variable **opr** reads only one of the four `characters(+,-,/,*)`. Your Program should perform the operation on the basis of **`operator on num1, num2`**. _In case of subtraction, subtract smaller number from bigger number and in case of division divide the greater number by smaller numbers._\
     \
-    &#xNAN;_&#x50;rint Integers and result._
+    _&#x50;rint Integers and result._
 
 <details>
 

@@ -647,7 +647,7 @@ print('List of first letters:', first_letter_list)
     **5. Update Students Details**\
     **6. Delete Student**\
     **7. Exit**\
-    &#xNAN;_**Program should ask the user to exit.**_
+    _**Program should ask the user to exit.**_
 
 <details>
 
