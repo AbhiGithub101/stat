@@ -1,3 +1,7 @@
+---
+hidden: true
+---
+
 # Loops Assignments
 
 #### **Beginner Level**
@@ -154,7 +158,7 @@ for num in range(1,2001):
 {% tab title="Example" %}
 **`Enter The Number : 589`**
 
-Output:&#x20;
+Output:
 
 5\
 8\
@@ -297,9 +301,9 @@ while True:
 
 **`For example :`**
 
-&#x20;  5 is an automorphic number as its square is 25 and 5 is at its right side.
+5 is an automorphic number as its square is 25 and 5 is at its right side.
 
-&#x20;  Similarly 25 - square 625 and 25 is at its right side.
+Similarly 25 - square 625 and 25 is at its right side.
 
 <details>
 
